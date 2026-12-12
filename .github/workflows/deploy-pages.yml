@@ -24,13 +24,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Extract PWA archive
+        run: unzip -q bsi-sim-v1-pwa.zip -d dist
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Run simulation tests (M1–M5)
-        working-directory: ./your-subfolder-name # <-- Replace with the folder containing package.json
+        working-directory: ./dist
         run: npm test
 
       - name: Configure GitHub Pages
@@ -39,7 +42,7 @@ jobs:
       - name: Upload PWA files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "." # <-- Change to "./your-subfolder-name" if index.html is inside the subfolder
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
