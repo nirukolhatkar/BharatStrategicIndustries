@@ -25,7 +25,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract PWA archive
-        run: unzip -q bsi-sim-v1-pwa.zip -d dist
+        run: |
+          rm -rf dist tmp_extract
+          mkdir -p dist tmp_extract
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No .zip archive found in repository root"
+            exit 1
+          fi
+          echo "Extracting $ZIP_FILE..."
+          unzip -oq "$ZIP_FILE" -d tmp_extract
+          INDEX_PATH=$(find tmp_extract -maxdepth 3 -name "index.html" | head -n 1)
+          if [ -z "$INDEX_PATH" ]; then
+            echo "index.html not found inside $ZIP_FILE"
+            exit 1
+          fi
+          cp -r "$(dirname "$INDEX_PATH")"/. dist/
+          rm -rf tmp_extract
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
