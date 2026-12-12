@@ -30,6 +30,7 @@ jobs:
           node-version: "20"
 
       - name: Run simulation tests (M1–M5)
+        working-directory: ./your-subfolder-name # <-- Replace with the folder containing package.json
         run: npm test
 
       - name: Configure GitHub Pages
@@ -38,7 +39,7 @@ jobs:
       - name: Upload PWA files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "." # <-- Change to "./your-subfolder-name" if index.html is inside the subfolder
 
       - name: Deploy to GitHub Pages
         id: deployment
